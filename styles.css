@@ -302,6 +302,77 @@ button:focus-visible{
   text-transform: uppercase;
 }
 
+/* Partners */
+
+.partners{
+  padding: 64px 24px;
+  border-block-end: 1px solid var(--panel-border);
+}
+
+.partners-inner{
+  max-width: var(--container);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.partners h2{
+  font-size: clamp(24px, 2.6vw, 32px);
+  margin-bottom: 36px;
+}
+
+.partner-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.partner{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 128px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.partner-link{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px 24px;
+  /* whole tile is clickable */
+  border-radius: inherit;
+}
+
+.partner picture{ display: contents; }
+
+/* Logos sit in muted grayscale so mixed brand colors read as one row; full color on hover.
+   Darker brand colors (pink, red) get a larger --logo-boost so every logo lands at the same light gray. */
+.partner img{
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1) brightness(var(--logo-boost, 1.7));
+  opacity: 0.85;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.partner:hover{
+  border-color: var(--orange);
+  box-shadow: 0 0 24px var(--orange-glow);
+}
+
+.partner:hover img,
+.partner-link:focus-visible img{ filter: none; opacity: 1; }
+
 /* Sections */
 
 .section{ padding: 88px 24px; }
@@ -681,6 +752,10 @@ button:focus-visible{
   .info-grid{ grid-template-columns: 1fr; }
   .usecase-strip{ grid-template-columns: repeat(2, 1fr); }
   .benefits-inner{ grid-template-columns: 1fr; }
+  .partner-grid{ grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .partner{ height: 104px; }
+  .partner-link{ padding: 16px; }
+  .partners{ padding: 48px 20px; }
 
   .section{ padding: 60px 20px; }
 
