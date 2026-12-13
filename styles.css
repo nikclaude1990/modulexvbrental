@@ -875,14 +875,22 @@ button:focus-visible{
     background: rgba(10,10,10,0.98);
     border-block-end: 1px solid var(--panel-border);
     flex-direction: column;
+    justify-content: flex-start;
     gap: 0;
-    padding: 8px 24px;
+    /* fully closed: no height, no padding, nothing peeking out under the header */
+    padding: 0 24px;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease;
+    visibility: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease, visibility 0s linear 0.3s;
   }
 
-  .main-nav.open{ max-height: 400px; padding: 12px 24px 20px; }
+  .main-nav.open{
+    max-height: 400px;
+    padding: 12px 24px 20px;
+    visibility: visible;
+    transition: max-height 0.3s ease, padding 0.3s ease, visibility 0s;
+  }
 
   .main-nav a{
     padding-block: 12px;
