@@ -342,7 +342,7 @@ button:focus-visible{
 
 /* second row: same motion, shifted half a tile so the logos form a staggered pattern */
 .partner-marquee + .partner-marquee{ margin-top: calc(var(--partner-gap) - 16px); }
-.partner-marquee--offset .partner-track{ animation-delay: -2.5s; }
+.partner-marquee--offset .partner-track{ animation-delay: -2.5s; animation-duration: 50s; } /* 5 logos instead of 4: longer loop, same speed */
 
 @keyframes partners-scroll{
   to{ transform: translateX(-50%); }
@@ -915,6 +915,7 @@ button:focus-visible{
   .benefits-inner{ grid-template-columns: 1fr; }
   .partner-marquee{ --partner-gap: 14px; }
   .partner-track{ animation-duration: 30s; }
+  .partner-marquee--offset .partner-track{ animation-duration: 37.5s; }
   .partner{ flex-basis: 170px; height: 104px; }
   .partner-link{ padding: 16px; }
   .partners{ padding: 48px 20px; }
